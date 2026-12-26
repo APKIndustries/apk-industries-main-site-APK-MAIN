@@ -942,6 +942,13 @@ main.story {
 .review-comment { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
 
 /* ---------- Forms ---------- */
+.honeypot {
+position: absolute !important;
+left: -10000px !important;
+width: 1px !important;
+height: 1px !important;
+overflow: hidden !important;
+}
 .form-stack { display: grid; gap: 14px; }
 .field label {
   display: block;
@@ -1270,7 +1277,7 @@ main.story {
             <div class="section-kicker">One Brand · Multiple Worlds</div>
             <h2 class="section-title">Take Your Vision to Higher Dimensions.</h2>
             <p class="accent-copy">
-              Six specialized divisions under APK INDUSTRIES — built to take ideas from raw concept sketches and CAD precision all the way to live 3D launches, edits, and intelligent software.
+              Seven specialized divisions under APK INDUSTRIES — from 3D design, web and creative technology to e-commerce sourcing, quality control, and fulfillment.
             </p>
           </div>
 
@@ -1286,7 +1293,7 @@ main.story {
       <div class="shell reveal in-view">
         <div class="metrics-grid">
           <div>
-            <div class="kpi-value">6</div>
+            <div class="kpi-value">7</div>
             <div class="kpi-label">Specialized<br>Divisions</div>
           </div>
           <div>
@@ -1577,6 +1584,7 @@ main.story {
         <div class="field"><label for="brief-name">Full Name</label><input id="brief-name" type="text" required="" maxlength="100" placeholder="Your name"></div>
         <div class="field"><label for="brief-email">Email Address</label><input id="brief-email" type="email" required="" maxlength="254" placeholder="you@company.com"></div>
         <div class="field"><label for="brief-company">Company / Brand (Optional)</label><input id="brief-company" type="text" maxlength="120" placeholder="Brand or team"></div>
+        <div class="honeypot" aria-hidden="true"><label for="brief-website">Leave this blank<input id="brief-website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="field">
           <label for="brief-division">Choose a Division</label>
           <select id="brief-division">
@@ -1586,6 +1594,7 @@ main.story {
             <option value="APK Web Makers">APK Web Makers</option>
             <option value="APK AI &amp; Python">APK AI &amp; Python</option>
             <option value="APK EDITZ">APK EDITZ (YouTube &amp; Video Editing)</option>
+            <option value="APK WORLD COMMERS">APK WORLD COMMERS (E-commerce Automation)</option>
             <option value="Interactive Digital Worlds">Interactive Digital Worlds</option>
           </select>
         </div>
@@ -1595,6 +1604,7 @@ main.story {
       </form>
     </div>
   </div>
+  <iframe id="gmail-reply-target" name="gmail-reply-target" title="Inquiry email response" hidden=""></iframe>
   <script>
 /**
  * APK INDUSTRIES — Official Studio Data & Content Config
@@ -1603,6 +1613,7 @@ main.story {
 window.APK_CONFIG = {
   brandName: "APK INDUSTRIES",
   email: "apkindustries.business@gmail.com",
+  gmailReplyEndpoint: "",
   handle: "@APKINDUSTRIES",
   founder: {
     name: "Advay Kokate",
@@ -1673,6 +1684,15 @@ window.APK_CONFIG = {
       deliverables: ["Cinematic Montages", "Color Grading", "VFX Compositing", "Sound Design"],
       externalUrl: "https://www.youtube.com/@APK_EDITZ.OFFICIAL",
       externalLabel: "Watch on YouTube ↗",
+    },
+    {
+      num: "07",
+      tag: "E-COMMERCE AUTOMATION",
+      name: "APK WORLD COMMERS",
+      summary: "E-commerce sourcing, quality control, fulfillment, and automation for quotes, landed costs, inventory, and orders.",
+      detail:
+        "APK WORLD COMMERS streamlines quote intake, landed-cost and margin calculations, lead-time checks, inventory and restock routing, status updates, and CSV or webhook workflows. Final purchase orders, supplier selection, custom QC specifications, and payment terms stay human-approved. Samples and QC are verified before any bulk commitment.",
+      deliverables: ["Quote & RFQ Intake", "Landed-Cost & Margin Checks", "Lead-Time & Restock Routing", "QC & Fulfillment Workflows", "CSV & Webhook Updates"],
     },
   ],
   projects: [
@@ -1998,6 +2018,7 @@ window.APK_CONFIG = {
   "use strict";
 
   const cfg = window.APK_CONFIG || { divisions: [], projects: [] };
+  const gmailReplyEndpoint = cfg.gmailReplyEndpoint || "";
   let csrfToken = "";
   let currentUser = null;
 
@@ -2030,6 +2051,7 @@ window.APK_CONFIG = {
     "M4 5h16v11H4V5zm4 14h8m-4-3v3",
     "M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m12 0h3M3 15h3m12 0h3M7 7h10v10H7V7z",
     "M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm5 3.5l5.5 2.5-5.5 2.5v-5z",
+    "M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z",
   ];
 
   // ---------- Render Floating Staggered Division Flaps (Bold Title + Normal Text) ----------
@@ -2170,37 +2192,100 @@ window.APK_CONFIG = {
     }
   });
 
+  function sendInquiryThroughGmail(payload) {
+    return new Promise((resolve, reject) => {
+      const target = document.getElementById("gmail-reply-target");
+      if (!target || !gmailReplyEndpoint) {
+        reject(new Error("Gmail auto-reply is not connected yet."));
+        return;
+      }
+
+      let endpoint;
+      try {
+        endpoint = new URL(gmailReplyEndpoint);
+      } catch {
+        reject(new Error("The Gmail auto-reply URL is invalid."));
+        return;
+      }
+      if (endpoint.hostname !== "script.google.com" || !endpoint.pathname.endsWith("/exec")) {
+        reject(new Error("Use the deployed Google Apps Script web-app URL."));
+        return;
+      }
+
+      const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+      const timeout = window.setTimeout(() => {
+        window.removeEventListener("message", onMessage);
+        reject(new Error("No response from the Gmail email service. Please try again later."));
+      }, 45000);
+      const onMessage = (event) => {
+        if (event.source !== target.contentWindow || !event.data || event.data.source !== "apk-gmail-reply" || event.data.nonce !== nonce) return;
+        window.clearTimeout(timeout);
+        window.removeEventListener("message", onMessage);
+        if (event.data.ok) resolve(event.data);
+        else reject(new Error(event.data.message || "The Gmail email service could not send the reply."));
+      };
+      window.addEventListener("message", onMessage);
+
+      const transport = document.createElement("form");
+      transport.method = "POST";
+      transport.action = gmailReplyEndpoint;
+      transport.target = target.name;
+      Object.entries({ ...payload, website: document.getElementById("brief-website").value, responseNonce: nonce }).forEach(([name, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        transport.appendChild(input);
+      });
+      document.body.appendChild(transport);
+      transport.submit();
+      transport.remove();
+    });
+  }
+
   document.getElementById("brief-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
     const submitBtn = document.getElementById("brief-submit");
     submitBtn.disabled = true;
     briefStatus.className = "form-status";
-    briefStatus.textContent = "Submitting encrypted brief...";
+    briefStatus.textContent = gmailReplyEndpoint ? "Sending your inquiry and email confirmation..." : "Submitting encrypted brief...";
     try {
-      const res = await fetch("/api/inquiries", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: document.getElementById("brief-name").value.trim(),
-          email: document.getElementById("brief-email").value.trim(),
-          company: document.getElementById("brief-company").value.trim(),
-          division: document.getElementById("brief-division").value,
-          message: document.getElementById("brief-message").value.trim(),
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        briefStatus.className = "form-status err";
-        briefStatus.textContent = data.error || "Could not submit brief.";
-      } else {
+      const payload = {
+        name: document.getElementById("brief-name").value.trim(),
+        email: document.getElementById("brief-email").value.trim(),
+        company: document.getElementById("brief-company").value.trim(),
+        division: document.getElementById("brief-division").value,
+        message: document.getElementById("brief-message").value.trim(),
+      };
+      if (gmailReplyEndpoint) {
+        await sendInquiryThroughGmail(payload);
         briefStatus.className = "form-status ok";
-        briefStatus.textContent = `Brief received! Reference: ${data.inquiry.reference_code}`;
-        e.target.reset();
+        briefStatus.textContent = "Inquiry received. A confirmation email has been sent, and a real team member will follow up soon.";
+        form.reset();
+      } else {
+        const res = await fetch("/api/inquiries", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          briefStatus.className = "form-status err";
+          briefStatus.textContent = data.error || "Could not submit brief.";
+        } else {
+          briefStatus.className = "form-status ok";
+          briefStatus.textContent = `Brief received! Reference: ${data.inquiry.reference_code}`;
+          form.reset();
+        }
       }
-    } catch {
+    } catch (error) {
       briefStatus.className = "form-status err";
-      briefStatus.textContent = "Network error while submitting brief.";
+      briefStatus.textContent = error.message || "Network error while submitting brief.";
     } finally {
       submitBtn.disabled = false;
     }
