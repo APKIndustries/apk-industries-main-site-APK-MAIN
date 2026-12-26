@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022) -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020306">
+  <meta name="description" content="APK INDUSTRIES creates cinematic 3D models, automotive concepts, logos, AI experiences and interactive digital products.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>APK INDUSTRIES — 3D, AI &amp; Digital Studio</title>
+  <style>
+/* APK INDUSTRIES — High-Contrast Luxury Palette (Black · Sapphire Blue · Pure White) */
+:root {
+  --bg-black: #020306;
+  --bg-panel: #16181c;
+  --bg-panel-hover: #1e222a;
+  --bg-glass: rgba(8, 12, 22, 0.76);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #d4dce8;
+  --text-muted: #94a3b8;
+
+  --border-hairline: rgba(248, 250, 252, 0.14);
+  --border-subtle: rgba(248, 250, 252, 0.08);
+
+  --blue-primary: #2563eb;
+  --blue-bright: #3b82f6;
+  --blue-glow: #60a5fa;
+  --blue-ice: #bae6fd;
+
+  --status-success: #34d399;
+  --status-danger: #f87171;
+
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+  --max-width: 1240px;
+}
+
+/* APK INDUSTRIES — Luxury High-Contrast Editorial Layout (Matching All 6 Reference Directions) */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-black);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-black);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue-glow); outline-offset: 3px; }
+
+/* Fixed High-Contrast WebGL Backdrop */
+#world-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.scroll-line-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 50;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--blue-primary), var(--blue-ice), #ffffff);
+  pointer-events: none;
+}
+
+/* ---------- Navigation (Floating Right Pill + Log In like Image 3) ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(18px, 4vw, 48px);
+  transition: background 280ms var(--ease-lux), backdrop-filter 280ms ease;
+}
+
+.topbar.scrolled {
+  background: rgba(2, 3, 6, 0.78);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 18px;
+  border-radius: 10px;
+  background: rgba(18, 22, 30, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-hairline);
+}
+
+.nav-pill a {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: color 180ms ease;
+}
+
+.nav-pill a:hover { color: #ffffff; }
+
+.nav-cta-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 10px 18px;
+  background: var(--blue-primary);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: background 180ms ease, transform 200ms var(--ease-lux);
+}
+
+.nav-cta-btn:hover {
+  background: var(--blue-bright);
+  transform: translateY(-1px);
+}
+
+.nav-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--blue-ice);
+  white-space: nowrap;
+  padding: 8px 10px;
+  transition: color 180ms ease;
+}
+
+.nav-login:hover { color: #ffffff; }
+
+.fullscreen-toggle {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 50%;
+  background: rgba(18, 22, 30, 0.82);
+  color: var(--blue-ice);
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.fullscreen-toggle:hover {
+  color: #ffffff;
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+}
+
+.fullscreen-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.login-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(96, 165, 250, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+}
+
+/* Main Content */
+main.story {
+  position: relative;
+  z-index: 10;
+}
+
+.shell {
+  width: min(var(--max-width), calc(100% - clamp(32px, 6vw, 76px)));
+  margin: 0 auto;
+}
+
+/* ---------- HERO (Image 1 Contrast + Image 2 Clean Wordmark Power) ---------- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 108px clamp(20px, 4vw, 52px) 48px;
+}
+
+.hero-wordmark-wrap {
+  width: 100%;
+  text-align: center;
+  margin-top: clamp(12px, 4vh, 42px);
+}
+
+.hero-logo-mark {
+  display: block;
+  width: clamp(58px, 6vw, 72px);
+  height: auto;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.16));
+}
+
+.hero-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 9.6vw, 8.8rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hero-tagline {
+  margin: 22px auto 0;
+  max-width: 56ch;
+  font-size: clamp(0.96rem, 1.35vw, 1.15rem);
+  line-height: 1.65;
+  color: rgba(242, 247, 254, 0.86);
+  font-weight: 400;
+}
+
+/* Subtle sculpted studio emblem in center-horizon (pure CSS metallic sheen, zero wireframes!) */
+.hero-centerpiece {
+  position: relative;
+  margin: clamp(22px, 4vh, 44px) auto;
+  width: clamp(118px, 14vw, 186px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.04) 38%, rgba(6, 17, 34, 0.82) 72%, #020306 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(96, 165, 250, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 600ms var(--ease-lux);
+}
+
+.hero-centerpiece::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-centerpiece span {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 65%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Split Bottom Corner Row (Exact Image 1 Composition) */
+.hero-bottom-bar {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.hero-bottom-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-meta-lines {
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+.hero-meta-lines span {
+  display: block;
+  color: rgba(248, 250, 252, 0.78);
+  font-weight: 400;
+}
+
+.pill-arrow-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 20px 6px 6px;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #030407;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 0;
+  cursor: pointer;
+  width: fit-content;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  transition: transform 240ms var(--ease-lux), box-shadow 240ms ease;
+}
+
+.pill-arrow-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.pill-arrow-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #030407;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+
+.hero-bottom-right {
+  max-width: 36ch;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: rgba(248, 250, 252, 0.88);
+  margin: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 200ms var(--ease-lux), background 180ms ease, border-color 180ms ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--blue-primary);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--blue-bright); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border-color: var(--border-hairline);
+}
+.btn-ghost:hover { border-color: var(--blue-glow); }
+
+.btn-sm { height: 36px; padding: 0 15px; font-size: 0.75rem; }
+
+/* ---------- Section Base ---------- */
+.section {
+  padding: clamp(88px, 11vw, 140px) 0;
+  position: relative;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-glow);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.section-lead {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 780ms var(--ease-lux), transform 780ms var(--ease-lux);
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* ---------- FLOATING FLAPS (Image 3 — VISTA.IO Split Left + Right Staggered Tilted Cards) ---------- */
+.flaps-layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.flaps-left {
+  position: sticky;
+  top: 132px;
+}
+
+.flaps-left .accent-copy {
+  margin-top: 28px;
+  padding-left: 18px;
+  border-left: 2px solid var(--blue-bright);
+  max-width: 40ch;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.flaps-stagger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.flap-card {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-panel);
+  padding: 28px 24px 30px;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 420ms var(--ease-lux), background 240ms ease, border-color 240ms ease, box-shadow 360ms ease;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Signature staggered & gently tilted floating aesthetic matching Image 3 */
+.flap-card:nth-child(2) { margin-top: 38px; transform: rotate(1.4deg); }
+.flap-card:nth-child(3) { transform: rotate(-1.6deg); margin-top: -10px; }
+.flap-card:nth-child(4) { transform: rotate(1.2deg); margin-top: 24px; }
+.flap-card:nth-child(5) { transform: rotate(-1.1deg); margin-top: -8px; }
+.flap-card:nth-child(6) { transform: rotate(1.5deg); margin-top: 24px; }
+
+.flap-card:hover {
+  transform: translateY(-8px) rotate(0deg) !important;
+  background: var(--bg-panel-hover);
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.65), 0 0 30px rgba(37, 99, 235, 0.18);
+}
+
+.flap-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  color: #f8fafc;
+}
+
+.flap-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* BOLD Title + NORMAL Text underneath — exactly as requested! */
+.flap-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.flap-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.flap-meta {
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue-glow);
+}
+
+/* ---------- MASSIVE KPI METRICS STRIP (Image 6 — VISTA.IO) ---------- */
+.metrics-section {
+  padding: clamp(72px, 9vw, 118px) 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px;
+  text-align: center;
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--blue-bright);
+  letter-spacing: -0.03em;
+}
+
+.kpi-label {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* ---------- POWERED BY / TOOLS & HELPERS STRIP (Image 4 — Our Partners) ---------- */
+.tools-section {
+  padding: clamp(76px, 9vw, 116px) 0;
+  background: rgba(0, 0, 0, 0.78);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.tools-heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+
+.tools-sub {
+  margin: 10px auto 48px;
+  max-width: 52ch;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.tools-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px 20px;
+  align-items: center;
+}
+
+.tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: transform 260ms var(--ease-lux), border-color 220ms ease, background 220ms ease;
+}
+
+.tool-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hairline);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.tool-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #f8fafc;
+}
+
+.tool-logo svg {
+  width: 34px;
+  height: 34px;
+  transition: filter 220ms ease, transform 260ms var(--ease-lux);
+}
+
+.tool-item:hover .tool-logo svg {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 12px var(--tool-glow, rgba(96, 165, 250, 0.6)));
+}
+
+.tool-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+}
+
+.tool-role {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------- SELECTED WORK SHOWCASE ---------- */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.filter-pill {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.filter-pill:hover,
+.filter-pill[aria-pressed="true"] {
+  background: #f8fafc;
+  color: #030407;
+  border-color: #f8fafc;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.work-card {
+  position: relative;
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(12, 16, 24, 0.72);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 360ms var(--ease-lux), border-color 260ms ease, box-shadow 360ms ease;
+}
+
+.work-card.featured { grid-column: span 7; }
+.work-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.work-visual {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.art-obsidian-cobalt {
+  background:
+    radial-gradient(ellipse 70% 80% at 72% 28%, rgba(37, 99, 235, 0.55), transparent 60%),
+    linear-gradient(135deg, #020306 0%, #091630 60%, #020306 100%);
+}
+.art-obsidian-cobalt::before {
+  content: "APK";
+  position: absolute;
+  right: 7%;
+  bottom: -16%;
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 11vw, 9.5rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(248, 250, 252, 0.25);
+}
+
+.art-monogram {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(96, 165, 250, 0.35), transparent 55%),
+    linear-gradient(160deg, #04070e 0%, #0d1d3b 100%);
+}
+.art-monogram::before {
+  content: "A";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: 9rem;
+  font-weight: 800;
+  background: linear-gradient(180deg, #ffffff 0%, #60a5fa 70%, rgba(37, 99, 235, 0.2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.art-horizon-car {
+  background:
+    radial-gradient(ellipse 90% 24% at 50% 66%, rgba(186, 230, 253, 0.72), transparent 72%),
+    radial-gradient(ellipse 75% 42% at 50% 64%, rgba(37, 99, 235, 0.52), transparent 75%),
+    linear-gradient(180deg, #020306 0%, #071226 62%, #020306 100%);
+}
+.art-horizon-car::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 65%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  box-shadow: 0 0 24px #60a5fa;
+}
+
+.art-liquid-glass {
+  background:
+    radial-gradient(ellipse 65% 75% at 28% 35%, rgba(56, 189, 248, 0.36), transparent 60%),
+    radial-gradient(ellipse 75% 65% at 78% 78%, rgba(37, 99, 235, 0.45), transparent 62%),
+    linear-gradient(145deg, #020306 0%, #0a1428 50%, #04070f 100%);
+}
+.art-liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 22% 14%;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 48%, rgba(59, 130, 246, 0.14));
+}
+
+.work-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.work-kicker {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-glow);
+}
+
+.work-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.work-summary {
+  margin: 0;
+  font-size: 0.89rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---------- FOUNDER SPOTLIGHT ---------- */
+.founder-layout {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+
+.founder-monolith {
+  position: relative;
+  aspect-ratio: 4 / 3.8;
+  border-radius: 18px;
+  border: 1px solid var(--border-hairline);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 25%, rgba(59, 130, 246, 0.36), transparent 65%),
+    linear-gradient(170deg, #0b162c 0%, #020306 100%);
+  display: grid;
+  place-items: center;
+}
+
+.founder-monolith span {
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 9vw, 7.6rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  background: linear-gradient(180deg, #ffffff, rgba(96, 165, 250, 0.25));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.founder-quote {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- COMMUNITY REVIEWS ---------- */
+.community-layout {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.glass-card {
+  padding: 26px;
+  border-radius: 16px;
+  background: rgba(14, 18, 26, 0.72);
+  border: 1px solid var(--border-hairline);
+}
+
+.reviews-stream { display: grid; gap: 14px; }
+.review-entry {
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: rgba(14, 18, 26, 0.56);
+  border: 1px solid var(--border-hairline);
+}
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.review-author { font-weight: 700; font-size: 0.95rem; }
+.review-stars { font-family: var(--font-mono); font-size: 0.8rem; color: var(--blue-ice); }
+.review-comment { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); }
+
+/* ---------- Forms ---------- */
+.form-stack { display: grid; gap: 14px; }
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(3, 5, 10, 0.78);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--blue-glow);
+}
+.form-status { font-size: 0.84rem; min-height: 18px; }
+.form-status.ok { color: var(--status-success); }
+.form-status.err { color: var(--status-danger); }
+
+/* ---------- MAILING LIST & EDITORIAL FOOTER (Image 5 — VISTA.IO) ---------- */
+.footer-section {
+  position: relative;
+  z-index: 10;
+  background: #000000;
+  border-top: 1px solid var(--border-subtle);
+  padding: clamp(64px, 8vw, 104px) 0 54px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 22px 0 28px;
+}
+
+.footer-nav a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(248, 250, 252, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  width: fit-content;
+  transition: color 180ms ease;
+}
+.footer-nav a:hover { color: var(--blue-ice); }
+
+.footer-contact {
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.mailing-title {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.mailing-sub {
+  margin: 0 0 28px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 44ch;
+}
+
+.underline-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.52);
+  padding: 12px 0;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  outline: none;
+  margin-bottom: 18px;
+}
+.underline-input:focus { border-bottom-color: var(--blue-glow); }
+
+.consent-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+  cursor: pointer;
+}
+.consent-row input { width: 16px; height: 16px; accent-color: var(--blue-bright); }
+
+.social-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.social-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+.social-icon:hover { border-color: var(--blue-glow); color: var(--blue-ice); }
+.social-icon svg { width: 16px; height: 16px; }
+
+.footer-bottom {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Quiet Atmosphere Switcher ---------- */
+.mood-hud {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  z-index: 35;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(2, 3, 6, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-hairline);
+}
+.mood-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mood-btn.active { background: var(--blue-primary); color: #ffffff; }
+
+/* ---------- Modal & Brief Drawer ---------- */
+.modal-backdrop, .drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+}
+.modal-backdrop { display: grid; place-items: center; padding: 20px; }
+.modal-panel {
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #0b0f18;
+  border: 1px solid rgba(96, 165, 250, 0.42);
+}
+.modal-art { height: 180px; border-bottom: 1px solid var(--border-subtle); }
+.modal-body { padding: 26px; }
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+.tag-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+}
+
+.drawer-backdrop { display: flex; justify-content: flex-end; }
+.drawer-panel {
+  width: min(490px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  padding: 32px 26px;
+  background: #070b14;
+  border-left: 1px solid var(--border-hairline);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .nav-pill a { display: none; }
+  .flaps-layout { grid-template-columns: 1fr; }
+  .flaps-left { position: static; }
+  .metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tools-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .founder-layout, .community-layout, .footer-grid { grid-template-columns: 1fr; }
+  .work-card, .work-card.featured { grid-column: span 12; }
+}
+
+@media (max-width: 640px) {
+  .flaps-stagger { grid-template-columns: 1fr; }
+  .flap-card:nth-child(n) { margin-top: 0 !important; transform: none !important; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-pill { padding-left: 4px; }
+  .nav-cta-btn { margin-left: 0; padding: 9px 12px; }
+  .mood-hud { right: 50%; transform: translateX(50%); bottom: 10px; }
+}
+
+  </style>
+</head>
+<body>
+  <canvas id="world-canvas" aria-hidden="true" width="1920" height="998"></canvas>
+  <div class="scroll-line-top" id="scrollProgress" aria-hidden="true" style="transform: scaleX(0);"></div>
+
+  <!-- Top Navigation (Image 3 Floating Pill + Log In) -->
+  <header class="topbar" id="topbar">
+    <a href="#top" class="brand-link" aria-label="APK INDUSTRIES home">
+      <span class="brand-mark">A</span>
+      <span>APK INDUSTRIES</span>
+    </a>
+
+    <div class="nav-right">
+      <nav class="nav-pill" aria-label="Primary navigation">
+        <a href="#divisions">Divisions</a>
+        <a href="#tools">Tools</a>
+        <a href="#work">Work</a>
+        <a href="#mailing">Updates</a>
+        <button type="button" class="nav-cta-btn" data-open-brief="">Start a Project</button>
+      </nav>
+      <a href="/portal" class="nav-login" id="nav-auth-btn">
+        <span class="login-dot" aria-hidden="true">●</span>
+        <span id="nav-auth-label">Portal</span>
+      </a>
+      <button type="button" class="fullscreen-toggle" id="fullscreen-toggle" aria-label="Enter fullscreen" title="Enter fullscreen">
+        <svg class="fullscreen-enter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+        <svg class="fullscreen-exit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M21 16h-3a2 2 0 0 0-2 2v3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Subtle Backdrop Mood Switcher -->
+  <div class="mood-hud" role="group" aria-label="Backdrop mood">
+    <button type="button" class="mood-btn active" data-mood="horizon">Horizon</button>
+    <button type="button" class="mood-btn" data-mood="silk">Silk</button>
+    <button type="button" class="mood-btn" data-mood="caustics">Glass</button>
+  </div>
+
+  <main class="story" id="top">
+
+    <!-- HERO — Image 1 Contrast + Image 2 Monumental Wordmark -->
+    <section class="hero" id="hero">
+      <div class="hero-wordmark-wrap">
+        <img class="hero-logo-mark" src="data:image/png;base64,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" alt="" aria-hidden="true">
+        <h1 class="hero-wordmark">APK INDUSTRIES</h1>
+        <p class="hero-tagline">
+          We are not the Future, we are Growing Future.
+        </p>
+      </div>
+
+      <!-- Clean sculptural studio medallion (zero wireframe shapes) -->
+      <div class="hero-centerpiece" id="heroMedallion" aria-hidden="true" style="transform: translate3d(8.98594px, -5.83759px, 0px);">
+        <span>APK</span>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="hero-bottom-left">
+          <div class="hero-meta-lines">
+            APK INDUSTRIES · Est. 2026
+            <span>Independent Creative Technology Company</span>
+          </div>
+          <a href="#work" class="pill-arrow-cta">
+            <span class="pill-arrow-circle" aria-hidden="true">→</span>
+            <span>Explore Our Work</span>
+          </a>
+        </div>
+        <p class="hero-bottom-right">
+          Cinematic 3D models, custom chrome emblems, automotive concepts, AI tools, and interactive web builds — engineered from scratch with hardened security.
+        </p>
+      </div>
+    </section>
+
+    <!-- FLOATING STAGGERED FLAPS — Image 3 (VISTA.IO) Bold Title + Normal Text -->
+    <section class="section" id="divisions">
+      <div class="shell">
+        <div class="flaps-layout">
+          <div class="flaps-left reveal in-view">
+            <div class="section-kicker">One Brand · Multiple Worlds</div>
+            <h2 class="section-title">Take Your Vision to Higher Dimensions.</h2>
+            <p class="accent-copy">
+              Six specialized divisions under APK INDUSTRIES — built to take ideas from raw concept sketches and CAD precision all the way to live 3D launches, edits, and intelligent software.
+            </p>
+          </div>
+
+          <div class="flaps-stagger reveal in-view" id="divisions-grid">
+            <!-- Populated cleanly via app.js with crisp inline SVG icons, bold titles & normal descriptions -->
+          <button class="flap-card" type="button"><div class="flap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg></div><h3 class="flap-title">APK 3D Studio</h3><p class="flap-desc">Hard-surface modeling, CGI product visualization and cinematic 3D assets.</p><div class="flap-meta">01 · EXO-SHIELD 01 →</div></button><button class="flap-card" type="button"><div class="flap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6L21 9.5l-4.5 4.3 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.5l6.4-.9L12 3z"></path></svg></div><h3 class="flap-title">APK Customz</h3><p class="flap-desc">Original 3D chrome emblems, automotive graphics and dimensional brand assets.</p><div class="flap-meta">02 · METALLIC EMBLEM 02 →</div></button><button class="flap-card" type="button"><div class="flap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2-5c.5-1.3 1.7-2 3-2h8c1.3 0 2.5.7 3 2l2 5M5 15h14v4h-2v-1H7v1H5v-4z"></path></svg></div><h3 class="flap-title">APK . Cars</h3><p class="flap-desc">Future mobility concepts, vehicle silhouettes and automotive storytelling.</p><div class="flap-meta">03 · AERODYNAMICS 03 →</div></button><button class="flap-card" type="button"><div class="flap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4V5zm4 14h8m-4-3v3"></path></svg></div><h3 class="flap-title">APK Web Makers</h3><p class="flap-desc">Responsive, fluid WebGL experiences, luxury portfolios and interactive web apps.</p><div class="flap-meta">04 · HOLO-INTERFACE 04 →</div></button><button class="flap-card" type="button"><div class="flap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m12 0h3M3 15h3m12 0h3M7 7h10v10H7V7z"></path></svg></div><h3 class="flap-title">APK AI &amp; Python</h3><p class="flap-desc">Intelligent automation scripts, computer vision and generative creative tools.</p><div class="flap-meta">05 · NEURAL CORE 05 →</div></button><button class="flap-card" type="button"><div class="flap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm5 3.5l5.5 2.5-5.5 2.5v-5z"></path></svg></div><h3 class="flap-title">APK EDITZ</h3><p class="flap-desc">Official YouTube channel — editing clips, high-octane montages and cinematic VFX.</p><div class="flap-meta">06 · @APK_EDITZ.OFFICIAL →</div></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIG KPI STRIP — Image 6 (VISTA.IO) Electric Blue over Star Dust -->
+    <section class="metrics-section" id="stats">
+      <div class="shell reveal in-view">
+        <div class="metrics-grid">
+          <div>
+            <div class="kpi-value">6</div>
+            <div class="kpi-label">Specialized<br>Divisions</div>
+          </div>
+          <div>
+            <div class="kpi-value">5</div>
+            <div class="kpi-label">Industry Pro<br>Creative Tools</div>
+          </div>
+          <div>
+            <div class="kpi-value">4</div>
+            <div class="kpi-label">Flagship Studio<br>Showcases</div>
+          </div>
+          <div>
+            <div class="kpi-value">2026</div>
+            <div class="kpi-label">Studio<br>Established</div>
+          </div>
+          <div>
+            <div class="kpi-value">0</div>
+            <div class="kpi-label">Legacy Code<br>Reused</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POWERED BY / CREATIVE STACK & HELPERS — Image 4 (Our Partners Monochrome Logos) -->
+    <section class="tools-section" id="tools">
+      <div class="shell reveal in-view">
+        <h2 class="tools-heading">Powered By Our Tools &amp; Stack</h2>
+        <p class="tools-sub">The professional software ecosystem behind every APK INDUSTRIES 3D model, emblem, script, CAD assembly, and vector brand mark.</p>
+
+        <div class="tools-row">
+          <!-- 1. Blender -->
+          <div class="tool-item" style="--tool-glow: rgba(234, 118, 0, 0.7);">
+            <div class="tool-logo">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="38" cy="37" r="15" stroke="currentColor" stroke-width="5"></circle>
+                <circle cx="38" cy="37" r="6" fill="#3B82F6"></circle>
+                <path d="M12 31L27 31M18 19L33 27M18 47L26 42" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
+              </svg>
+              <span class="tool-name">Blender</span>
+            </div>
+            <span class="tool-role">3D &amp; CGI Rendering</span>
+          </div>
+
+          <!-- 2. Python -->
+          <div class="tool-item" style="--tool-glow: rgba(59, 130, 246, 0.75);">
+            <div class="tool-logo">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M31 10C21 10 21 15 21 15V22H33V25H16C11 25 10 30 10 35C10 40 12 44 17 44H21V37C21 32 25 29 30 29H40C43 29 45 27 45 23V16C45 12 40 10 31 10Z" fill="currentColor"></path>
+                <path d="M33 54C43 54 43 49 43 49V42H31V39H48C53 39 54 34 54 29C54 24 52 20 47 20H43V27C43 32 39 35 34 35H24C21 35 19 37 19 41V48C19 52 24 54 33 54Z" fill="#60A5FA"></path>
+                <circle cx="27" cy="17" r="2.2" fill="#020306"></circle>
+                <circle cx="37" cy="47" r="2.2" fill="#020306"></circle>
+              </svg>
+              <span class="tool-name">Python</span>
+            </div>
+            <span class="tool-role">AI &amp; Hardened Backend</span>
+          </div>
+
+          <!-- 3. VS Code -->
+          <div class="tool-item" style="--tool-glow: rgba(56, 189, 248, 0.8);">
+            <div class="tool-logo">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M44 8L54 13V51L44 56L19 37L12 42L8 39L16 32L8 25L12 22L19 27L44 8Z" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"></path>
+                <path d="M44 21L29 32L44 43V21Z" fill="#3B82F6"></path>
+              </svg>
+              <span class="tool-name">VS Code</span>
+            </div>
+            <span class="tool-role">Code &amp; Web Studio</span>
+          </div>
+
+          <!-- 4. Autodesk Fusion -->
+          <div class="tool-item" style="--tool-glow: rgba(96, 165, 250, 0.7);">
+            <div class="tool-logo">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M16 14H48L42 26H28V31H40L36 40H28V52H16V14Z" fill="currentColor"></path>
+                <path d="M42 26L48 14L52 24L40 40L36 40L42 26Z" fill="#60A5FA" opacity="0.85"></path>
+              </svg>
+              <span class="tool-name">Autodesk Fusion</span>
+            </div>
+            <span class="tool-role">CAD &amp; Precision Design</span>
+          </div>
+
+          <!-- 5. Inkscape -->
+          <div class="tool-item" style="--tool-glow: rgba(248, 250, 252, 0.7);">
+            <div class="tool-logo">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 9L53 30C56 33 54 37 49 38L44 39L48 45L36 53C33 55 29 55 26 52L18 44L22 39L14 38C10 37 8 33 11 30L32 9Z" fill="currentColor"></path>
+                <path d="M32 16L41 25L35 28L32 25L29 28L23 25L32 16Z" fill="#020306"></path>
+              </svg>
+              <span class="tool-name">Inkscape</span>
+            </div>
+            <span class="tool-role">Vector Logos &amp; Marks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="section" id="work">
+      <div class="shell reveal in-view">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Selected Work · 2026</div>
+            <h2 class="section-title">Built to be noticed.</h2>
+          </div>
+          <p class="section-lead" style="max-width: 38ch;">
+            Filter by division and select any showcase panel to inspect details or start a matching brief.
+          </p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All Work</button>
+          <button type="button" class="filter-pill" data-filter="3d" aria-pressed="false">3D &amp; Customz</button>
+          <button type="button" class="filter-pill" data-filter="identity" aria-pressed="false">Identity</button>
+          <button type="button" class="filter-pill" data-filter="cars" aria-pressed="false">Automotive</button>
+          <button type="button" class="filter-pill" data-filter="digital" aria-pressed="false">Digital Worlds</button>
+        </div>
+        <div class="work-grid" id="work-grid"><button class="work-card featured" type="button"><div class="work-visual art-obsidian-cobalt"></div><div class="work-body"><div class="work-kicker"><span>APK 3D Division</span><span>↗</span></div><h3 class="work-title">3D Emblem Studio</h3><p class="work-summary">Custom 3D emblems, hard-surface forms and premium brand-ready model assets from the APK Customz division.</p></div></button><button class="work-card" type="button"><div class="work-visual art-monogram"></div><div class="work-body"><div class="work-kicker"><span>Logo / Brand</span><span>↗</span></div><h3 class="work-title">APK Brand Mark</h3><p class="work-summary">A bold dimensional identity system built for digital and physical use.</p></div></button><button class="work-card" type="button"><div class="work-visual art-horizon-car"></div><div class="work-body"><div class="work-kicker"><span>Concept / 3D</span><span>↗</span></div><h3 class="work-title">APK . Cars</h3><p class="work-summary">Future-facing concept vehicles, automotive silhouettes and visual storytelling.</p></div></button><button class="work-card featured" type="button"><div class="work-visual art-liquid-glass"></div><div class="work-body"><div class="work-kicker"><span>Web / Experience</span><span>↗</span></div><h3 class="work-title">Interactive Digital Worlds</h3><p class="work-summary">Immersive web experiences combining visual depth, motion and purposeful interaction.</p></div></button></div>
+      </div>
+    </section>
+
+    <!-- FOUNDER SPOTLIGHT -->
+    <section class="section" id="founder" style="border-top: 1px solid var(--border-subtle);">
+      <div class="shell reveal">
+        <div class="founder-layout">
+          <div class="founder-monolith" aria-hidden="true"><span>APK</span></div>
+          <div>
+            <div class="section-kicker">Founder &amp; CEO · (APK) Advay Kokate</div>
+            <blockquote class="founder-quote">“We are not the Future, we are Growing Future.”</blockquote>
+            <p class="section-lead" style="margin-bottom: 28px; max-width: 48ch;">
+              Building original 3D work, visual identities, automotive concepts, and intelligent creative tools from scratch — secured against SQL injection (<code style="color: var(--blue-ice);">' OR 1=1 --</code>) with zero shortcuts.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button type="button" class="btn btn-primary" data-open-brief="">Start a Project Brief ↗</button>
+              <a href="mailto:apkindustries.business@gmail.com?subject=Project%20Inquiry" class="btn btn-ghost">Email Studio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY REVIEWS (Hardened SQLite + Admin Moderation) -->
+    <section class="section" id="community" style="border-top: 1px solid var(--border-subtle);">
+      <div class="shell reveal">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">APK Community</div>
+            <h2 class="section-title">Built together.</h2>
+          </div>
+          <p class="section-lead" style="max-width: 38ch;">
+            Public reviews are verified and moderated through our MFA-protected Admin Console.
+          </p>
+        </div>
+        <div class="community-layout">
+          <div class="glass-card">
+            <form id="review-form" class="form-stack" novalidate="">
+              <div class="field">
+                <label for="rev-name">Display Name</label>
+                <input id="rev-name" type="text" maxlength="40" placeholder="Your call sign or name" required="">
+              </div>
+              <div class="field">
+                <label for="rev-rating">Rating</label>
+                <select id="rev-rating" required="">
+                  <option value="5">★★★★★ — Exceptional</option>
+                  <option value="4">★★★★☆ — Excellent</option>
+                  <option value="3">★★★☆☆ — Good</option>
+                  <option value="2">★★☆☆☆ — Needs Improvement</option>
+                  <option value="1">★☆☆☆☆ — Poor</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rev-comment">Review</label>
+                <textarea id="rev-comment" rows="3" maxlength="600" placeholder="Share your experience..." required=""></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" id="rev-submit">Submit Review</button>
+              <div class="form-status" id="rev-status" role="status" aria-live="polite"></div>
+            </form>
+            <p id="rev-signin-hint" style="margin: 12px 0 0; font-size: 0.8rem; color: var(--text-muted);" hidden="">
+              Please <a href="/portal" style="color: var(--blue-ice);">Log In</a> to post a verified review.
+            </p>
+          </div>
+          <div class="reviews-stream" id="reviews-stream" aria-live="polite"><article class="review-entry"><div class="review-top"><span class="review-author">Aarav M.</span><span class="review-stars">★★★★★</span></div><p class="review-comment">Next-level 3D direction and lighting feel. Our automotive emblem looked like a flagship studio launch.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MAILING LIST & EDITORIAL FOOTER (Image 5 — VISTA.IO) -->
+  <footer class="footer-section" id="mailing">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-link">
+            <span class="brand-mark">A</span>
+            <span>APK INDUSTRIES</span>
+          </a>
+          <div class="footer-nav">
+            <a href="#divisions">Divisions</a>
+            <a href="#tools">Tools &amp; Stack</a>
+            <a href="#work">Selected Work</a>
+            <a href="#founder">Founder</a>
+            <a href="#community">Community</a>
+            <a href="/portal">Secure Portal &amp; Admin</a>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-brief="">Start a Project</button>
+          <div class="footer-contact">
+            apkindustries.business@gmail.com<br>
+            @APKINDUSTRIES<br>
+            Founder: Advay Kokate
+          </div>
+        </div>
+
+        <div>
+          <h2 class="mailing-title">Join Our Mailing List</h2>
+          <p class="mailing-sub">Stay updated with our latest 3D drops, automotive concepts, AI tools, and APK EDITZ releases delivered straight to your inbox.</p>
+          <form id="newsletter-form" novalidate="">
+            <label for="news-email" style="display:block; font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary); margin-bottom:6px;">Email address *</label>
+            <input id="news-email" class="underline-input" type="email" maxlength="254" placeholder="Enter your email" required="">
+            <label class="consent-row">
+              <input id="news-consent" type="checkbox" required="">
+              <span>Yes, I agree to receive studio updates. *</span>
+            </label>
+            <button type="submit" class="btn btn-primary" id="news-submit">Join Now</button>
+            <div class="form-status" id="news-status" role="status" aria-live="polite" style="margin-top:12px;"></div>
+          </form>
+
+          <div class="social-row">
+            <a href="https://www.youtube.com/@APKINDUSTRIES" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="APK INDUSTRIES YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"></path></svg>
+            </a>
+            <a href="https://www.instagram.com/apkindustries.business/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="APK INDUSTRIES Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            </a>
+            <a href="https://x.com/APKindustries" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="APK INDUSTRIES X">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.2-8.3L2.8 2h6.4l4.5 5.9L18.9 2zm-1.1 17.8h1.7L8.2 4.1H6.4l11.4 15.7z"></path></svg>
+            </a>
+            <a href="https://github.com/APKindustries" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="APK INDUSTRIES GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 22 12.2C22 6.6 17.5 2 12 2z"></path></svg>
+            </a>
+            <a href="https://apkindustries.github.io/apk-industries-site/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="APK Customz Website">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+            </a>
+            <a href="mailto:apkindustries.business@gmail.com" class="social-icon" aria-label="Email APK INDUSTRIES">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 APK INDUSTRIES. All Rights Reserved.</span>
+        <span>Hardened by Parameterized SQL · scrypt · HttpOnly Sessions · Admin MFA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Division / Project Modal -->
+  <div class="modal-backdrop" id="detail-modal" hidden="" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-panel">
+      <div class="modal-art art-obsidian-cobalt" id="detail-art"></div>
+      <div class="modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+          <div>
+            <div class="section-kicker" id="detail-kicker" style="margin-bottom:6px;"></div>
+            <h3 id="detail-title" style="margin:0; font-family:var(--font-display); font-size:1.65rem;"></h3>
+          </div>
+          <button type="button" class="modal-close" id="detail-close" aria-label="Close">×</button>
+        </div>
+        <p id="detail-desc" style="color:var(--text-secondary); line-height:1.65; margin:14px 0 0;"></p>
+        <div class="tag-row" id="detail-tags"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary" id="detail-brief-btn">Start a Brief ↗</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="detail-ext-link" hidden="">Open Link ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Project Brief Drawer -->
+  <div class="drawer-backdrop" id="brief-drawer" hidden="" role="dialog" aria-modal="true" aria-labelledby="brief-title">
+    <div class="drawer-panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:22px;">
+        <div>
+          <div class="section-kicker" style="margin-bottom:6px;">Project Intake</div>
+          <h2 id="brief-title" style="margin:0; font-family:var(--font-display); font-size:1.75rem;">Let’s build your world.</h2>
+        </div>
+        <button type="button" class="modal-close" id="brief-close" aria-label="Close">×</button>
+      </div>
+      <form id="brief-form" class="form-stack" novalidate="">
+        <div class="field"><label for="brief-name">Full Name</label><input id="brief-name" type="text" required="" maxlength="100" placeholder="Your name"></div>
+        <div class="field"><label for="brief-email">Email Address</label><input id="brief-email" type="email" required="" maxlength="254" placeholder="you@company.com"></div>
+        <div class="field"><label for="brief-company">Company / Brand (Optional)</label><input id="brief-company" type="text" maxlength="120" placeholder="Brand or team"></div>
+        <div class="field">
+          <label for="brief-division">Choose a Division</label>
+          <select id="brief-division">
+            <option value="APK 3D Studio">APK 3D Studio</option>
+            <option value="APK Customz">APK Customz</option>
+            <option value="APK . Cars">APK . Cars</option>
+            <option value="APK Web Makers">APK Web Makers</option>
+            <option value="APK AI &amp; Python">APK AI &amp; Python</option>
+            <option value="APK EDITZ">APK EDITZ (YouTube &amp; Video Editing)</option>
+            <option value="Interactive Digital Worlds">Interactive Digital Worlds</option>
+          </select>
+        </div>
+        <div class="field"><label for="brief-message">Tell us about your vision</label><textarea id="brief-message" rows="5" required="" maxlength="1500" placeholder="Goals, references, deliverables, or timeline..."></textarea></div>
+        <button type="submit" class="btn btn-primary" id="brief-submit">Submit Encrypted Brief</button>
+        <div class="form-status" id="brief-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+  <script>
+/**
+ * APK INDUSTRIES — Official Studio Data & Content Config
+ * Migrated cleanly from the previous studio site — zero legacy code reused.
+ */
+window.APK_CONFIG = {
+  brandName: "APK INDUSTRIES",
+  email: "apkindustries.business@gmail.com",
+  handle: "@APKINDUSTRIES",
+  founder: {
+    name: "Advay Kokate",
+    title: "Founder & CEO · (APK)",
+    quote: "We are not the Future, we are Growing Future.",
+    bio: "Building original 3D work, visual identities, automotive concepts, and intelligent creative tools from scratch.",
+  },
+  links: {
+    customz: "https://apkindustries.github.io/apk-industries-site/",
+    youtube: "https://www.youtube.com/@APK_EDITZ.OFFICIAL",
+    youtubeHandle: "@APK_EDITZ.OFFICIAL",
+  },
+  divisions: [
+    {
+      num: "01",
+      tag: "EXO-SHIELD 01",
+      name: "APK 3D Studio",
+      summary: "Hard-surface modeling, CGI product visualization and cinematic 3D assets.",
+      detail:
+        "Precision-crafted 3D environments, studio product visualizations, and real-time assets lit for maximum tactile realism.",
+      deliverables: ["Hard-Surface Modeling", "CGI Visualization", "Game-Ready Assets", "Studio Lighting"],
+    },
+    {
+      num: "02",
+      tag: "METALLIC EMBLEM 02",
+      name: "APK Customz",
+      summary: "Original 3D chrome emblems, automotive graphics and dimensional brand assets.",
+      detail:
+        "Custom physical-and-digital emblem design engineered to hold its presence across vehicles, screens, and flagship packaging.",
+      deliverables: ["3D Chrome Emblems", "Automotive Graphics", "Logo Dimensionalization", "Brand Assets"],
+      externalUrl: "https://apkindustries.github.io/apk-industries-site/",
+      externalLabel: "Explore APK Customz ↗",
+    },
+    {
+      num: "03",
+      tag: "AERODYNAMICS 03",
+      name: "APK . Cars",
+      summary: "Future mobility concepts, vehicle silhouettes and automotive storytelling.",
+      detail:
+        "Sculpted automotive concepts focused on stance, light reflection, airflow lines, and dramatic launch-film presentation.",
+      deliverables: ["Vehicle Concepts", "Exterior Silhouettes", "Automotive Renders", "Visual Storytelling"],
+    },
+    {
+      num: "04",
+      tag: "HOLO-INTERFACE 04",
+      name: "APK Web Makers",
+      summary: "Responsive, fluid WebGL experiences, luxury portfolios and interactive web apps.",
+      detail:
+        "Custom-engineered websites built from clean code with silky shader atmosphere, accessible contrast, and hardened security.",
+      deliverables: ["Luxury Web Builds", "Shader Atmospheres", "Responsive UX", "Hardened Backends"],
+    },
+    {
+      num: "05",
+      tag: "NEURAL CORE 05",
+      name: "APK AI & Python",
+      summary: "Intelligent automation scripts, computer vision and generative creative tools.",
+      detail:
+        "Purpose-built Python pipelines and AI-assisted workflows that accelerate production without sacrificing creative control.",
+      deliverables: ["Automation Pipelines", "Computer Vision", "AI Creative Tools", "Custom APIs"],
+    },
+    {
+      num: "06",
+      tag: "@APK_EDITZ.OFFICIAL",
+      name: "APK EDITZ",
+      summary: "Official YouTube channel — editing clips, high-octane montages and cinematic VFX.",
+      detail:
+        "Dynamic visual storytelling, beat-locked pacing, color science, sound design, and high-energy showcase edits.",
+      deliverables: ["Cinematic Montages", "Color Grading", "VFX Compositing", "Sound Design"],
+      externalUrl: "https://www.youtube.com/@APK_EDITZ.OFFICIAL",
+      externalLabel: "Watch on YouTube ↗",
+    },
+  ],
+  projects: [
+    {
+      id: "customz",
+      divisionKey: "3d",
+      divisionLabel: "APK 3D Division",
+      kicker: "APK Customz / 3D Identity",
+      title: "3D Emblem Studio",
+      summary: "Custom 3D emblems, hard-surface forms and premium brand-ready model assets from the APK Customz division.",
+      description:
+        "A dedicated showcase for custom 3D emblems, hard-surface branding assets, automotive graphics and premium model-ready designs created by the APK Customz division.",
+      tags: ["3D Modeling", "Brand Emblems", "Rendering", "Game-ready Assets"],
+      artClass: "art-obsidian-cobalt",
+      featured: true,
+    },
+    {
+      id: "identity",
+      divisionKey: "identity",
+      divisionLabel: "Logo / Brand",
+      kicker: "APK INDUSTRIES / Visual Identity",
+      title: "APK Brand Mark",
+      summary: "A bold dimensional identity system built for digital and physical use.",
+      description:
+        "A dimensional identity system designed to stay unmistakable across flagship websites, social channels, product screens and physical brand applications.",
+      tags: ["Logo Design", "Brand System", "Typography", "3D Identity"],
+      artClass: "art-monogram",
+      featured: false,
+    },
+    {
+      id: "cars",
+      divisionKey: "cars",
+      divisionLabel: "Concept / 3D",
+      kicker: "APK . Cars / Automotive Concepts",
+      title: "APK . Cars",
+      summary: "Future-facing concept vehicles, automotive silhouettes and visual storytelling.",
+      description:
+        "An automotive concept division exploring expressive silhouettes, future mobility forms and dramatic studio presentation for digital and visual launches.",
+      tags: ["Vehicle Design", "Concept Modeling", "Automotive", "Visualization"],
+      artClass: "art-horizon-car",
+      featured: false,
+    },
+    {
+      id: "digital",
+      divisionKey: "digital",
+      divisionLabel: "Web / Experience",
+      kicker: "APK INDUSTRIES / Web Experiences",
+      title: "Interactive Digital Worlds",
+      summary: "Immersive web experiences combining visual depth, motion and purposeful interaction.",
+      description:
+        "Immersive web concepts built around fluid motion, rich atmospheric depth, responsive interaction and hardened backend security without losing clarity or usability.",
+      tags: ["Responsive Websites", "WebGL Shaders", "Portfolio Sites", "AI-assisted Tools"],
+      artClass: "art-liquid-glass",
+      featured: true,
+    },
+  ],
+  capabilities: [
+    {
+      num: "01",
+      title: "3D Modeling",
+      desc: "Hard-surface models, emblems, studio renders and game-ready visual assets.",
+    },
+    {
+      num: "02",
+      title: "Logo & Identity",
+      desc: "Distinctive visual systems engineered for immediate recognition.",
+    },
+    {
+      num: "03",
+      title: "Automotive Concepts",
+      desc: "Sculpted concept vehicles, silhouettes and future mobility storytelling.",
+    },
+    {
+      num: "04",
+      title: "Web Makers",
+      desc: "Luxury responsive websites, WebGL shaders, interactive builds and AI-assisted web tools.",
+    },
+  ],
+};
+
+  </script>
+  <script>
+/**
+ * APK INDUSTRIES — High-Contrast Luxury WebGL Backdrop
+ * Inspired by Image 1 (pitch-black top -> deep steel/sapphire blue -> misty slate horizon)
+ * transitioning smoothly on scroll into Image 6 (velvet black with crisp fine star-dust).
+ * Zero wireframe shapes, zero cubes, zero external libraries.
+ */
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("world-canvas");
+  if (!canvas) return;
+
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const state = {
+    mode: "horizon",
+    scrollTarget: 0,
+    scrollSmooth: 0,
+    mouseX: 0,
+    mouseY: 0,
+    mxSmooth: 0,
+    mySmooth: 0,
+    time: 0,
+  };
+
+  window.APKWorld = {
+    setMode(mode) {
+      if (mode === "horizon" || mode === "silk" || mode === "caustics") {
+        state.mode = mode;
+      }
+    },
+  };
+
+  function updateScroll() {
+    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    state.scrollTarget = Math.min(1, Math.max(0, window.scrollY / maxS));
+  }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      state.mouseX = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+      state.mouseY = 0.5 - e.clientY / Math.max(1, window.innerHeight);
+    },
+    { passive: true }
+  );
+
+  const gl = canvas.getContext("webgl", { antialias: true, alpha: false, powerPreference: "high-performance" });
+  if (!gl) {
+    canvas.style.background = "linear-gradient(180deg, #000000 0%, #050b16 38%, #1e3b5c 72%, #7d96b0 100%)";
+    return;
+  }
+
+  const VS = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() {
+      vUv = aPos * 0.5 + 0.5;
+      gl_Position = vec4(aPos, 0.0, 1.0);
+    }
+  `;
+
+  const FS = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform float uScroll;
+    uniform vec2 uMouse;
+    uniform int uMode;
+
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+    }
+
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+        f.y
+      );
+    }
+
+    float fbm(vec2 p) {
+      float v = 0.0;
+      float a = 0.5;
+      for (int i = 0; i < 4; i++) {
+        v += a * noise(p);
+        p = p * 2.04 + vec2(3.1, 7.4);
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    // Subtle crisp star-dust layer matching Image 6
+    float dustLayer(vec2 uv, float scale, float drift) {
+      vec2 gv = uv * scale + vec2(drift * 0.04, drift * 0.14);
+      vec2 id = floor(gv);
+      vec2 f  = fract(gv) - 0.5;
+      float rnd = hash(id);
+      if (rnd < 0.90) return 0.0;
+      vec2 offset = vec2(hash(id + 1.3) - 0.5, hash(id + 4.7) - 0.5) * 0.6;
+      float d = length(f - offset);
+      float twinkle = 0.65 + 0.35 * sin(uTime * 1.4 + rnd * 40.0);
+      return smoothstep(0.095, 0.015, d) * twinkle;
+    }
+
+    void main() {
+      vec2 uv = vUv;
+      float aspect = uRes.x / max(1.0, uRes.y);
+      vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+
+      vec3 pitchBlack  = vec3(0.002, 0.004, 0.008);  // #000102 pure luxury black
+      vec3 deepNavy    = vec3(0.025, 0.068, 0.135);  // #061122
+      vec3 steelBlue   = vec3(0.118, 0.258, 0.420);  // #1E426B (Image 1 mid-tone)
+      vec3 mistSlate   = vec3(0.455, 0.560, 0.665);  // #748FAA (Image 1 bright horizon)
+      vec3 electricBlu = vec3(0.145, 0.388, 0.922);  // #2563EB
+      vec3 iceWhite    = vec3(0.950, 0.970, 0.995);  // #F2F7FE
+
+      // Image 1 iconic hero contrast: pitch black top -> steel blue -> misty silver-blue bottom
+      float heroWeight = 1.0 - smoothstep(0.02, 0.26, uScroll);
+      float cloudWave = (fbm(vec2(uv.x * 2.2 + uTime * 0.025, uv.y * 1.8)) - 0.5) * 0.06;
+      float gradY = clamp(1.0 - uv.y + cloudWave + uMouse.y * 0.03, 0.0, 1.0);
+
+      vec3 heroCol = pitchBlack;
+      heroCol = mix(heroCol, deepNavy,  smoothstep(0.32, 0.58, gradY));
+      heroCol = mix(heroCol, steelBlue, smoothstep(0.50, 0.78, gradY));
+      heroCol = mix(heroCol, mistSlate, smoothstep(0.72, 1.02, gradY));
+      // Subtle center studio backlight lifting behind the hero centerpiece
+      float centerLift = exp(-length((uv - vec2(0.5 + uMouse.x * 0.05, 0.22)) * vec2(1.4, 2.2)) * 1.65);
+      heroCol += iceWhite * centerLift * 0.11;
+
+      // Deep luxury editorial background below the hero (velvet black + faint sapphire sheen)
+      vec3 bodyCol = pitchBlack;
+      if (uMode == 1) {
+        // Liquid Silk variation
+        float w = fbm(p * 1.45 + vec2(uTime * 0.06, uScroll * 1.1) + uMouse * 0.08);
+        float ridge = smoothstep(0.45, 0.92, w);
+        bodyCol = mix(pitchBlack, deepNavy * 1.25, ridge * 0.7);
+        bodyCol += electricBlu * pow(ridge, 3.0) * 0.22;
+      } else if (uMode == 2) {
+        // Architectural Glass Curtain variation
+        float band = pow(smoothstep(0.85, 0.0, abs(sin(p.x * 3.1 + sin(p.y * 1.2 + uTime * 0.14) * 0.35))), 4.0);
+        bodyCol = mix(pitchBlack, deepNavy, smoothstep(0.0, 1.0, 1.0 - uv.y) * 0.38);
+        bodyCol += mix(steelBlue, electricBlu, 0.5) * band * 0.18;
+      } else {
+        // Clean Horizon default: ultra-minimal obsidian with subtle ambient blue glow
+        float breath = 0.88 + 0.12 * sin(uTime * 0.55);
+        float halo = exp(-length(p - vec2(0.0 + uMouse.x * 0.18, -0.35 + sin(uScroll * 6.0) * 0.2)) * 1.6);
+        bodyCol += deepNavy * halo * 0.65 * breath;
+      }
+
+      // Fine drifting dust field (prominent below hero, echoing Image 6)
+      float dustA = dustLayer(uv * vec2(aspect, 1.0), 18.0, uTime * 0.22 + uScroll * 6.0);
+      float dustB = dustLayer(uv * vec2(aspect, 1.0) + 1.7, 32.0, uTime * 0.12 + uScroll * 9.0);
+      float dustStrength = (dustA * 0.42 + dustB * 0.28) * (1.0 - heroWeight * 0.72);
+      bodyCol += mix(iceWhite, vec3(0.55, 0.78, 1.0), 0.35) * dustStrength;
+
+      vec3 col = mix(bodyCol, heroCol, heroWeight);
+
+      // Gentle film grain to prevent gradient banding
+      float g = (hash(uv * uRes + fract(uTime * 2.13)) - 0.5) * 0.014;
+      gl_FragColor = vec4(max(vec3(0.0), col + g), 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.error("Shader error:", gl.getShaderInfoLog(s));
+      return null;
+    }
+    return s;
+  }
+
+  const vs = compile(gl.VERTEX_SHADER, VS);
+  const fs = compile(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes = gl.getUniformLocation(prog, "uRes");
+  const uTime = gl.getUniformLocation(prog, "uTime");
+  const uScroll = gl.getUniformLocation(prog, "uScroll");
+  const uMouse = gl.getUniformLocation(prog, "uMouse");
+  const uMode = gl.getUniformLocation(prog, "uMode");
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+  updateScroll();
+
+  function render() {
+    state.time += prefersReducedMotion ? 0.002 : 0.016;
+    state.scrollSmooth += (state.scrollTarget - state.scrollSmooth) * 0.07;
+    state.mxSmooth += (state.mouseX - state.mxSmooth) * 0.05;
+    state.mySmooth += (state.mouseY - state.mySmooth) * 0.05;
+
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, state.time);
+    gl.uniform1f(uScroll, state.scrollSmooth);
+    gl.uniform2f(uMouse, state.mxSmooth, state.mySmooth);
+    gl.uniform1i(uMode, state.mode === "horizon" ? 0 : state.mode === "silk" ? 1 : 2);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+})();
+
+  </script>
+  <script>
+/**
+ * APK INDUSTRIES — High-Contrast Studio Frontend Controller
+ * Strict textContent DOM rendering + safe inline SVG icons (zero innerHTML injection).
+ */
+(function () {
+  "use strict";
+
+  const cfg = window.APK_CONFIG || { divisions: [], projects: [] };
+  let csrfToken = "";
+  let currentUser = null;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function makeSvgIcon(pathD) {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.6");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", pathD);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  const DIVISION_ICONS = [
+    "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5",
+    "M12 3l2.6 5.6L21 9.5l-4.5 4.3 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.5l6.4-.9L12 3z",
+    "M3 15l2-5c.5-1.3 1.7-2 3-2h8c1.3 0 2.5.7 3 2l2 5M5 15h14v4h-2v-1H7v1H5v-4z",
+    "M4 5h16v11H4V5zm4 14h8m-4-3v3",
+    "M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m12 0h3M3 15h3m12 0h3M7 7h10v10H7V7z",
+    "M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm5 3.5l5.5 2.5-5.5 2.5v-5z",
+  ];
+
+  // ---------- Render Floating Staggered Division Flaps (Bold Title + Normal Text) ----------
+  const divGrid = document.getElementById("divisions-grid");
+  if (divGrid) {
+    divGrid.textContent = "";
+    cfg.divisions.forEach((d, idx) => {
+      const card = el("button", "flap-card");
+      card.type = "button";
+      const iconBox = el("div", "flap-icon");
+      iconBox.appendChild(makeSvgIcon(DIVISION_ICONS[idx % DIVISION_ICONS.length]));
+      card.append(
+        iconBox,
+        el("h3", "flap-title", d.name),
+        el("p", "flap-desc", d.summary),
+        el("div", "flap-meta", `${d.num} · ${d.tag} →`)
+      );
+      card.addEventListener("click", () =>
+        openDetailModal({
+          kicker: `Division ${d.num} · ${d.tag}`,
+          title: d.name,
+          description: d.detail,
+          tags: d.deliverables,
+          artClass: "art-obsidian-cobalt",
+          divisionName: d.name,
+          externalUrl: d.externalUrl,
+          externalLabel: d.externalLabel,
+        })
+      );
+      divGrid.appendChild(card);
+    });
+  }
+
+  // ---------- Render Selected Work ----------
+  const workGrid = document.getElementById("work-grid");
+  function renderWork(filterKey) {
+    if (!workGrid) return;
+    workGrid.innerHTML = "";
+    cfg.projects.forEach((p) => {
+      if (filterKey !== "all" && p.divisionKey !== filterKey) return;
+      const card = el("button", `work-card${p.featured && filterKey === "all" ? " featured" : ""}`);
+      card.type = "button";
+      const vis = el("div", `work-visual ${p.artClass}`);
+      const body = el("div", "work-body");
+      const kicker = el("div", "work-kicker");
+      kicker.append(el("span", "", p.divisionLabel), el("span", "", "↗"));
+      body.append(kicker, el("h3", "work-title", p.title), el("p", "work-summary", p.summary));
+      card.append(vis, body);
+      card.addEventListener("click", () =>
+        openDetailModal({
+          kicker: p.kicker,
+          title: p.title,
+          description: p.description,
+          tags: p.tags,
+          artClass: p.artClass,
+          divisionName: p.divisionKey === "cars" ? "APK . Cars" : p.divisionKey === "digital" ? "Interactive Digital Worlds" : "APK Customz",
+        })
+      );
+      workGrid.appendChild(card);
+    });
+  }
+  renderWork("all");
+
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".filter-pill").forEach((b) => b.setAttribute("aria-pressed", String(b === pill)));
+      renderWork(pill.dataset.filter || "all");
+    });
+  });
+
+  // ---------- Subtle Hero Medallion Parallax ----------
+  const medallion = document.getElementById("heroMedallion");
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      if (!medallion) return;
+      const x = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 18;
+      const y = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 12;
+      medallion.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    },
+    { passive: true }
+  );
+
+  // ---------- Detail Modal ----------
+  const detailModal = document.getElementById("detail-modal");
+  const detailArt = document.getElementById("detail-art");
+  const detailKicker = document.getElementById("detail-kicker");
+  const detailTitle = document.getElementById("detail-title");
+  const detailDesc = document.getElementById("detail-desc");
+  const detailTags = document.getElementById("detail-tags");
+  const detailExt = document.getElementById("detail-ext-link");
+  let selectedBriefDivision = "APK 3D Studio";
+
+  function openDetailModal(info) {
+    selectedBriefDivision = info.divisionName || "APK 3D Studio";
+    detailArt.className = `modal-art ${info.artClass || "art-obsidian-cobalt"}`;
+    detailKicker.textContent = info.kicker;
+    detailTitle.textContent = info.title;
+    detailDesc.textContent = info.description;
+    detailTags.innerHTML = "";
+    (info.tags || []).forEach((t) => detailTags.appendChild(el("span", "tag-chip", t)));
+    if (info.externalUrl) {
+      detailExt.hidden = false;
+      detailExt.href = info.externalUrl;
+      detailExt.textContent = info.externalLabel || "Open ↗";
+    } else {
+      detailExt.hidden = true;
+    }
+    detailModal.hidden = false;
+  }
+  function closeDetailModal() { detailModal.hidden = true; }
+  document.getElementById("detail-close")?.addEventListener("click", closeDetailModal);
+  detailModal?.addEventListener("click", (e) => { if (e.target === detailModal) closeDetailModal(); });
+  document.getElementById("detail-brief-btn")?.addEventListener("click", () => {
+    closeDetailModal();
+    openBriefDrawer(selectedBriefDivision);
+  });
+
+  // ---------- Project Brief Drawer ----------
+  const briefDrawer = document.getElementById("brief-drawer");
+  const briefDivision = document.getElementById("brief-division");
+  const briefStatus = document.getElementById("brief-status");
+
+  function openBriefDrawer(preselect) {
+    if (preselect && briefDivision) briefDivision.value = preselect;
+    briefStatus.textContent = "";
+    briefDrawer.hidden = false;
+  }
+  function closeBriefDrawer() { briefDrawer.hidden = true; }
+
+  document.querySelectorAll("[data-open-brief]").forEach((btn) => btn.addEventListener("click", () => openBriefDrawer()));
+  document.getElementById("brief-close")?.addEventListener("click", closeBriefDrawer);
+  briefDrawer?.addEventListener("click", (e) => { if (e.target === briefDrawer) closeBriefDrawer(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeDetailModal();
+      closeBriefDrawer();
+    }
+  });
+
+  document.getElementById("brief-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById("brief-submit");
+    submitBtn.disabled = true;
+    briefStatus.className = "form-status";
+    briefStatus.textContent = "Submitting encrypted brief...";
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("brief-name").value.trim(),
+          email: document.getElementById("brief-email").value.trim(),
+          company: document.getElementById("brief-company").value.trim(),
+          division: document.getElementById("brief-division").value,
+          message: document.getElementById("brief-message").value.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        briefStatus.className = "form-status err";
+        briefStatus.textContent = data.error || "Could not submit brief.";
+      } else {
+        briefStatus.className = "form-status ok";
+        briefStatus.textContent = `Brief received! Reference: ${data.inquiry.reference_code}`;
+        e.target.reset();
+      }
+    } catch {
+      briefStatus.className = "form-status err";
+      briefStatus.textContent = "Network error while submitting brief.";
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  // ---------- Approved Community Reviews ----------
+  async function loadReviews() {
+    const stream = document.getElementById("reviews-stream");
+    if (!stream) return;
+    try {
+      const res = await fetch("/api/reviews", { credentials: "same-origin" });
+      const data = await res.json();
+      const rows = data.reviews || [];
+      stream.innerHTML = "";
+      if (!rows.length) {
+        const empty = el("div", "review-entry");
+        empty.appendChild(el("p", "review-comment", "No approved reviews yet."));
+        stream.appendChild(empty);
+        return;
+      }
+      rows.forEach((r) => {
+        const card = el("article", "review-entry");
+        const top = el("div", "review-top");
+        const n = Math.max(1, Math.min(5, r.rating || 5));
+        top.append(el("span", "review-author", r.author_name), el("span", "review-stars", "★".repeat(n) + "☆".repeat(5 - n)));
+        card.append(top, el("p", "review-comment", r.comment));
+        stream.appendChild(card);
+      });
+    } catch {
+      stream.textContent = "";
+    }
+  }
+  loadReviews();
+
+  fetch("/api/auth/me", { credentials: "same-origin" })
+    .then((r) => r.json())
+    .then((data) => {
+      const lbl = document.getElementById("nav-auth-label");
+      const hint = document.getElementById("rev-signin-hint");
+      if (data && data.authenticated && data.user) {
+        currentUser = data.user;
+        csrfToken = data.csrf_token || "";
+        if (lbl) lbl.textContent = currentUser.role === "admin" ? "Admin" : "Portal";
+        const rn = document.getElementById("rev-name");
+        if (rn && !rn.value) rn.value = currentUser.full_name;
+      } else if (hint) {
+        hint.hidden = false;
+      }
+    })
+    .catch(() => {});
+
+  document.getElementById("review-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const st = document.getElementById("rev-status");
+    if (!currentUser) {
+      st.className = "form-status err";
+      st.textContent = "Please Log In before posting a review.";
+      return;
+    }
+    st.className = "form-status";
+    st.textContent = "Submitting for moderation...";
+    try {
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
+        body: JSON.stringify({
+          author_name: document.getElementById("rev-name").value.trim(),
+          rating: Number(document.getElementById("rev-rating").value),
+          comment: document.getElementById("rev-comment").value.trim(),
+        }),
+      });
+      const data = await res.json();
+      st.className = res.ok ? "form-status ok" : "form-status err";
+      st.textContent = res.ok ? data.message || "Submitted for approval!" : data.error || "Failed.";
+      if (res.ok) document.getElementById("rev-comment").value = "";
+    } catch {
+      st.className = "form-status err";
+      st.textContent = "Network error.";
+    }
+  });
+
+  // ---------- Mailing List Signup (Image 5 -> POST /api/newsletter) ----------
+  document.getElementById("newsletter-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const st = document.getElementById("news-status");
+    const btn = document.getElementById("news-submit");
+    btn.disabled = true;
+    st.className = "form-status";
+    st.textContent = "Subscribing...";
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("news-email").value.trim(),
+          consent: document.getElementById("news-consent").checked,
+        }),
+      });
+      const data = await res.json();
+      st.className = res.ok ? "form-status ok" : "form-status err";
+      st.textContent = data.message || data.error || "Done.";
+      if (res.ok) e.target.reset();
+    } catch {
+      st.className = "form-status err";
+      st.textContent = "Network error.";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // ---------- Scroll Reveal, Topbar & Mood Switcher ----------
+  const obs = new IntersectionObserver(
+    (entries) => entries.forEach((en) => en.isIntersecting && en.target.classList.add("in-view")),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".reveal").forEach((n) => obs.observe(n));
+
+  const topbar = document.getElementById("topbar");
+  const progress = document.getElementById("scrollProgress");
+  function onScroll() {
+    const y = window.scrollY;
+    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    topbar?.classList.toggle("scrolled", y > 48);
+    if (progress) progress.style.transform = `scaleX(${Math.min(1, y / maxS)})`;
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  document.querySelectorAll(".mood-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      window.APKWorld?.setMode(btn.dataset.mood);
+      document.querySelectorAll(".mood-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+  });
+})();
+
+  </script>
+  <script>
+    (() => {
+      const toggle = document.getElementById("fullscreen-toggle");
+      if (!toggle) return;
+
+      if (!document.fullscreenEnabled) {
+        toggle.hidden = true;
+        return;
+      }
+
+      const enterIcon = toggle.querySelector(".fullscreen-enter-icon");
+      const exitIcon = toggle.querySelector(".fullscreen-exit-icon");
+      const syncFullscreenButton = () => {
+        const isFullscreen = Boolean(document.fullscreenElement);
+        toggle.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
+        toggle.title = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
+        enterIcon.hidden = isFullscreen;
+        exitIcon.hidden = !isFullscreen;
+      };
+
+      toggle.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+          } else {
+            await document.documentElement.requestFullscreen();
+          }
+        } catch (error) {
+          toggle.title = "Fullscreen could not be changed. Check your browser permissions.";
+          console.error("Could not change fullscreen mode.", error);
+        }
+      });
+
+      document.addEventListener("fullscreenchange", syncFullscreenButton);
+      syncFullscreenButton();
+    })();
+  </script>
+
+
+</body></html>
